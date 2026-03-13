@@ -1,40 +1,8 @@
 # SpaceTraders
 
 A terminal-based Python game built on the [SpaceTraders API](https://spacetraders.io). 
-You play as an agent fulfilling delivery contracts by mining resources, managing a fleet, and navigating the galaxy.
+You play as an agent fulfilling delivery contracts by mining resources, managing a fleet, and navigating the galaxy to trade goods.
 
-## Features
-
-### Game Loop
-- Register a new agent or load an existing one from `token.secret`
-- Automatically accept and track delivery contracts
-- Interactive terminal menu at every decision point — nothing happens without your input
-
-### Mining
-- **Direct mining** — send your mining drone to an asteroid and extract resources
-- **Survey + mine** — use a surveyor ship to find deposits first, then extract targeted resources
-  - Auto-selects surveys containing the contract resource
-  - Falls back to letting you pick from the survey list if none match
-  - If survey fails, asks whether to mine directly instead
-
-### Fleet Management
-- Automatically finds your mining drone (EXCAVATOR role)
-- Detects if any ship in your fleet has a surveyor mount
-- Can purchase new ships mid-game (mining drones, surveyor ships) if you need them
-- Navigates ships to waypoints and waits for arrival before proceeding
-
-### Analysis
-Before each mining run, the game analyses:
-- Current fuel vs estimated fuel needed for the trip
-- Whether you have a surveyor available
-- Gives warnings (critical fuel, no surveyor) and recommendations (survey vs direct)
-
-### Cargo & Delivery
-- Check cargo at any time — shows what's on the ship and flags contract resources
-- Prompts to deliver when you have enough of the contract resource
-- Tracks delivered units across sessions via the event store
-
----
 
 ## Architecture
 
@@ -63,24 +31,6 @@ All game functions:
 ### `src/main.py`
 Entry point. Initialises the event store, agent, and API client, then calls `play_contract_game`.
 
----
-
-## Setup
-
-1. Clone the repo
-2. Create a `.env` file with your SpaceTraders account token:
-   ```
-   SPACETRADERS_ACCOUNT_TOKEN=your_token_here
-   ```
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-4. Run the game:
-   ```
-   cd src
-   python main.py
-   ```
 
 ---
 ## Dependencies
